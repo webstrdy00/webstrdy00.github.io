@@ -289,7 +289,7 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
         </figure>
         <dl class="steps">
           <dt>문제</dt><dd>서버를 서울로 옮긴 뒤 로그인한 요청마다 약 280ms가 더 걸렸습니다.</dd>
-          <dt>원인</dt><dd>탈퇴 여부를 확인할 때마다 싱가포르 DB를 4번씩 오갔습니다.</dd>
+          <dt>원인</dt><dd>그중 270ms가 탈퇴 여부를 확인하는 시간이었습니다. 확인할 때마다 싱가포르 DB를 4번씩 오갔습니다.</dd>
           <dt>해결</dt><dd>조회 두 개를 메시지 하나로 묶어 1번만 오가게 했습니다. 확인하는 순서는 그대로 지켜, 탈퇴가 진행 중이면 기다렸다가 최신 기록을 봅니다.</dd>
           <dt>확인</dt><dd>탈퇴 기록이 있을 때, 없을 때, 진행 중일 때 모두 이전 코드와 결과가 같은지 비교했습니다.</dd>
         </dl>
@@ -325,7 +325,7 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
           <dt>보기</dt><dd><ul><li><a href="https://refill-spot.vercel.app">서비스 열기</a></li><li><a href="https://github.com/Refill-Spot/Refill-spot">GitHub 저장소</a></li></ul></dd>
         </dl>
       </div>
-      <figure class="shot"><img src="images/refill-map.webp" width="1440" height="779" alt="왼쪽에는 강남역 주변 무한리필 가게 목록과 가격이, 오른쪽에는 가까운 매장끼리 숫자로 묶인 지도가 보이는 화면"><figcaption class="shotline">가까운 매장은 지도에서 하나로 묶어 보여줍니다.</figcaption></figure>
+      <figure class="shot"><img src="images/refill-map.webp" width="1440" height="779" alt="강남역 주변 지도에 가까운 무한리필 매장이 숫자로 묶여 있고, 위에 이 지역에서 검색 단추가 보이는 화면"><figcaption class="shotline">가까운 매장은 지도에서 하나로 묶어 보여줍니다.</figcaption></figure>
     </div>
   </div>
   <div class="wrap body">
@@ -449,7 +449,7 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
 <section class="wrap rest" id="skills" aria-label="기술, 학력과 자격">
   <h2>기술</h2>
   <dl>
-    <div><dt>개인 프로젝트에서 사용</dt><dd>TypeScript, Fastify, React, Next.js, React Native(Expo), Kotlin, Python, FastAPI, PostGIS, Supabase, Redis, Docker, GitHub Actions</dd></div>
+    <div><dt>개인 프로젝트에서 사용</dt><dd>TypeScript, Fastify, React, Next.js, React Native(Expo), Kotlin, Python, FastAPI, PostgreSQL, PostGIS, Supabase, Redis, Docker, GitHub Actions</dd></div>
     <div><dt>회사에서 사용</dt><dd>Java, 전자정부프레임워크, Oracle, PostgreSQL, Kairos, GeoServer, OpenLayers, QGIS, Tomcat, Linux</dd></div>
   </dl>
   <h2>학력&NoBreak;·교육</h2>
