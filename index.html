@@ -64,7 +64,7 @@ h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04e
 .intro p { max-width: 34em; color: var(--soft); }
 .intro .lead { color: var(--ink); font-weight: 600; font-size: 19px; line-height: 1.6; margin-bottom: 10px; }
 
-.shelf { display: grid; grid-template-columns: 5fr 4.4fr 3.4fr 3.4fr; gap: 12px; }
+.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .shelf a {
   position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
   height: clamp(340px, 46vh, 430px); overflow: hidden; padding: 22px 22px 0;
@@ -76,12 +76,10 @@ h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04e
 .shelf .live { background: var(--on); color: var(--field); font-size: 14px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 99px; white-space: nowrap; }
 .shelf .key { color: var(--on); font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin-top: 12px; }
 .shelf .key span { white-space: nowrap; }
-.shelf .shot { flex: 1; min-height: 0; position: relative; }
-.shelf img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.shelf .shot { flex: 1; min-height: 0; position: relative; container-type: inline-size; }
+.shelf img { position: absolute; bottom: 28px; left: 0; width: auto; max-width: none; height: min(54px, 24cqw); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .shelf a:hover img { transform: translateY(-6px); }
 .shelf a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.shelf .hq img { left: 50%; width: min(300px, 100%); translate: -50% 0; }
-.shelf .lfb img { left: -4px; width: 120%; max-width: none; border-radius: 0; object-position: top left; }
 
 /* 제품마다 쓰는 색 */
 .hq { --field: #1b5fd0; --on: #ffffff; --on-soft: #dbe7ff; }
@@ -103,7 +101,7 @@ h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04e
 .phones img { border-radius: 18px; }
 .phones figcaption, .shotline { font-size: 15px; line-height: 1.5; color: var(--on-soft); margin-top: 12px; }
 .refill .field .wrap { grid-template-columns: 1fr 1.5fr; }
-.refill .shot img { border-radius: 12px; }
+.refill .field .shot img { border-radius: 12px; }
 .lfb .field .wrap { padding-block: 0; align-items: stretch; }
 .lfb .field .text { padding-block: clamp(48px, 6vw, 80px); }
 .lfb .field .shot { position: relative; min-height: 512px; }
@@ -168,7 +166,7 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
 @media (max-width: 960px) {
   .intro, .field .wrap, .refill .field .wrap, .body, .company .head, .rest { grid-template-columns: 1fr; }
   .intro { align-items: start; }
-  .shelf { grid-template-columns: 1fr 1fr; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shelf a { height: 340px; }
   .lfb .field .shot { min-height: 394px; }
   .lfb .field .text { padding-bottom: 0; }
@@ -180,12 +178,10 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
   body { font-size: 16px; }
   .top { flex-direction: column; gap: 6px; padding-block: 18px; }
   .top ul { gap: 2px 18px; }
-  .shelf .hq, .shelf .refill { grid-column: 1 / -1; flex-direction: row; height: auto; min-height: 236px; }
-  .shelf .hq > div:first-child, .shelf .refill > div:first-child { flex: 1.1; padding-bottom: 22px; }
-  .shelf .cine, .shelf .lfb { height: 270px; padding: 18px 18px 0; }
+  .shelf a { height: 330px; padding: 18px 18px 0; }
+  .shelf img { bottom: 22px; }
   .shelf h2 { font-size: 21px; }
-  .shelf .hq img { object-position: top left; }
-  .shelf .key { font-size: 19px; margin-top: 10px; }
+  .shelf .key { font-size: min(19px, 4.5vw); margin-top: 10px; }
   .phones { gap: 12px; }
   .phones img { border-radius: 12px; }
   .steps { grid-template-columns: 1fr; gap: 2px; }
@@ -198,8 +194,8 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
 @media (max-width: 350px) {
   h1 { font-size: 32px; }
   .shelf { grid-template-columns: 1fr; }
-  .shelf .hq, .shelf .refill { min-height: 0; }
-  .shelf .hq .shot, .shelf .refill .shot { display: none; }
+  .shelf a { height: 250px; }
+  .shelf .key { font-size: 19px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -239,19 +235,19 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
   <div class="shelf">
     <a class="hq" href="#hanguksa">
       <div><div class="name"><h2>한능검 5분</h2><span class="live">운영 중</span></div><p>매일 5문제를 풀고 틀린 문제를 복습하는 토스 미니앱</p><p class="key">확인 시간 <span>270ms → 68ms</span></p></div>
-      <div class="shot"><img src="images/hanguksa-home.webp" width="392" height="560" alt=""></div>
+      <div class="shot"><img src="images/hanguksa-logo.svg" width="1050" height="352" alt=""></div>
     </a>
     <a class="refill" href="#refill-spot">
       <div><div class="name"><h2>Refill Spot</h2><span class="live">운영 중</span></div><p>위치 기반 무한리필 음식점 검색 서비스</p><p class="key">서울 <span>약 360곳 검색</span></p></div>
-      <div class="shot"><img src="images/refill-map-close.webp" width="480" height="480" alt=""></div>
+      <div class="shot"><img src="images/refill-logo.svg" width="1309" height="352" alt=""></div>
     </a>
     <a class="cine" href="#cineentry">
       <div><h2>CineEntry</h2><p>영화 감상 기록 앱. 개발 중</p></div>
-      <div class="shot"><img src="images/cineentry-card.webp" width="480" height="1215" alt=""></div>
+      <div class="shot"><img src="images/cineentry-logo.webp" width="1200" height="352" alt=""></div>
     </a>
     <a class="lfb" href="#linkfilebox">
       <div><h2>LinkFileBox</h2><p>링크를 모으고 다시 찾는 Android 앱. 개발 중</p></div>
-      <div class="shot"><img src="images/linkfilebox-close.webp" width="560" height="619" alt=""></div>
+      <div class="shot"><img src="images/linkfilebox-logo.svg" width="1455" height="352" alt=""></div>
     </a>
   </div>
 </header>
