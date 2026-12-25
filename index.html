@@ -81,7 +81,6 @@ h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04e
 .shelf a:hover img { transform: translateY(-6px); }
 .shelf a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .shelf .hq img { left: 50%; width: min(300px, 100%); translate: -50% 0; }
-.shelf .cine img { height: auto; top: 50%; translate: 0 -72%; border-radius: 0; }
 .shelf .lfb img { left: -4px; width: 120%; max-width: none; border-radius: 0; object-position: top left; }
 
 /* 제품마다 쓰는 색 */
@@ -248,7 +247,7 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
     </a>
     <a class="cine" href="#cineentry">
       <div><h2>CineEntry</h2><p>영화 감상 기록 앱. 개발 중</p></div>
-      <div class="shot"><img src="images/cineentry-logo.webp" width="1200" height="352" alt=""></div>
+      <div class="shot"><img src="images/cineentry-card.webp" width="480" height="1215" alt=""></div>
     </a>
     <a class="lfb" href="#linkfilebox">
       <div><h2>LinkFileBox</h2><p>링크를 모으고 다시 찾는 Android 앱. 개발 중</p></div>
@@ -371,7 +370,10 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
           <dt>보기</dt><dd><ul><li><a href="https://github.com/webstrdy00/CineEntry">GitHub 저장소</a></li></ul></dd>
         </dl>
       </div>
-      <img src="images/cineentry-logo.webp" width="1200" height="352" alt="펼친 책과 필름을 합친 CineEntry 로고">
+      <div class="phones">
+        <figure><img src="images/cineentry-calendar.webp" width="702" height="785" alt="2026년 12월 달력에서 영화를 본 날마다 포스터가 보이는 화면, 예시 기록"><figcaption>본 작품은 달력에</figcaption></figure>
+        <figure><img src="images/cineentry-stats.webp" width="702" height="785" alt="월별 감상 수 막대그래프와 장르별 감상 비율이 보이는 통계 화면, 예시 기록"><figcaption>쌓인 기록은 통계로</figcaption></figure>
+      </div>
     </div>
   </div>
   <div class="wrap body">
