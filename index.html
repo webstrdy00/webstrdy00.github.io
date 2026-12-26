@@ -71,7 +71,7 @@ h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04e
   background: var(--field); color: var(--on); border-radius: 14px; text-decoration: none;
 }
 .shelf h2 { font-size: 24px; font-weight: 700; }
-.shelf p { font-size: 15.5px; line-height: 1.55; color: var(--on-soft); margin-top: 6px; }
+.shelf p { font-size: 15.5px; line-height: 1.55; color: var(--on-soft); margin-top: 6px; max-width: 16em; text-wrap: balance; }
 .shelf .name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .shelf .live { background: var(--on); color: var(--field); font-size: 14px; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 99px; white-space: nowrap; }
 .shelf .key { color: var(--on); font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin-top: 12px; }
@@ -234,19 +234,19 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
 
   <div class="shelf">
     <a class="hq" href="#hanguksa">
-      <div><div class="name"><h2>한능검 5분</h2><span class="live">운영 중</span></div><p>한국사능력검정시험 문제를 매일 5개 풀고 틀린 문제를 복습하는 토스 미니앱</p><p class="key">확인 시간 <span>270ms → 68ms</span></p></div>
+      <div><div class="name"><h2>한능검 5분</h2><span class="live">운영 중</span></div><p>하루 5문제와 오답 복습을 담은 토스 미니앱</p><p class="key">탈퇴 여부 확인 시간<br><span>270ms → 68ms</span></p></div>
       <div class="shot"><img src="images/hanguksa-logo.svg" width="1050" height="352" alt=""></div>
     </a>
     <a class="refill" href="#refill-spot">
-      <div><div class="name"><h2>Refill Spot</h2><span class="live">운영 중</span></div><p>위치 기반 무한리필 음식점 검색 서비스</p><p class="key">서울 <span>약 360곳 검색</span></p></div>
+      <div><div class="name"><h2>Refill Spot</h2><span class="live">운영 중</span></div><p>주변 무한리필 음식점을 찾는 지도 서비스</p><p class="key">네이버&NoBreak;·카카오맵<br>바로 연결</p></div>
       <div class="shot"><img src="images/refill-logo.svg" width="1309" height="352" alt=""></div>
     </a>
     <a class="cine" href="#cineentry">
-      <div><h2>CineEntry</h2><p>영화 감상 기록 앱. 개발 중</p></div>
+      <div><div class="name"><h2>CineEntry</h2></div><p>감상 기록을 달력과 통계로 보는 영화 앱</p><p class="key">영화 정보<br>통합 검색</p></div>
       <div class="shot"><img src="images/cineentry-logo.webp" width="1200" height="352" alt=""></div>
     </a>
     <a class="lfb" href="#linkfilebox">
-      <div><h2>LinkFileBox</h2><p>링크를 모으고 다시 찾는 Android 앱. 개발 중</p></div>
+      <div><div class="name"><h2>LinkFileBox</h2></div><p>메모와 이미지 속 글자로 링크를 찾는 Android 앱</p><p class="key">오프라인 저장과<br>자동 동기화</p></div>
       <div class="shot"><img src="images/linkfilebox-logo.svg" width="1455" height="352" alt=""></div>
     </a>
   </div>
@@ -430,7 +430,7 @@ h2.plain { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; }
         <h3>지오투정보기술</h3>
         <p>사원, 2025.07 ~ 재직 중</p>
         <p>공간정보(GIS) SI 프로젝트를 수행하는 회사에서, 지자체와 공공기관의 전자정부프레임워크 기반 웹 시스템 6개를 유지보수하고 있습니다.</p>
-        <p class="tech">Java, 전자정부프레임워크(Spring 기반), Oracle, PostgreSQL, Kairos(공간 DBMS), GeoServer, OpenLayers, QGIS, Tomcat, Apache&NoBreak;·Nginx, Linux, Windows Server</p>
+        <p class="tech">Java, 전자정부프레임워크(Spring 기반), Oracle, PostgreSQL, Kairos, GeoServer, OpenLayers</p>
       </div>
     </div>
     <dl class="work">
